@@ -20,8 +20,8 @@
 #define ADC_COUNTS 1023
 #define ADC_VREF_VOLTS 5.0
 
-#define SOLAR_ADC_MIN 790U
-#define SOLAR_ADC_MAX 1023U
+#define SOLAR_ADC_MIN 790
+#define SOLAR_ADC_MAX 1023
 
 void photoresistor_init(void);
 uint16_t photoresistor_read(uint8_t channel);
