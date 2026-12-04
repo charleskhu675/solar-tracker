@@ -1,5 +1,7 @@
 #include "uart.h"
 #include "PIC18F46K22-Config.h"
+#include <stdint.h>
+#include <stdio.h>
 
 // Pin Assignments:
 // TX = RC6, RX = RC7
