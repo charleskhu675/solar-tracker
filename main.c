@@ -30,8 +30,8 @@ void ADC_init(void) {
     ADCON1bits.NVCFG = 0b00;  // VREF- = AVSS
 
     ADCON2bits.ADFM = 1;      // Right-justified 10-bit result
-    ADCON2bits.ACQT = 0b010;  // Acquisition time = 4 TAD
-    ADCON2bits.ADCS = 0b101;  // Conversion clock = FOSC/16 (for 16 MHz FOSC)
+    ADCON2bits.ACQT = 0b111;  // Acquisition time = 4 TAD
+    ADCON2bits.ADCS = 0b110;  // Conversion clock = FOSC/16 (for 16 MHz FOSC)
 
     ADCON0bits.CHS = SOLAR_PANEL_ADC_CHANNEL & 0x1F;
     ADCON0bits.ADON = 1;      
@@ -86,29 +86,34 @@ void main(void)
     UART_Init();
     ADC_init();
     
-    uint16_t TL, TR, BL, BR;
+    int32_t TL, TR, BL, BR;
     int16_t errorX, errorY;
     
     while (1)
     {
         
-        TL = photoresistor_read(1);
-        TR = photoresistor_read(2);
-        BL = photoresistor_read(3);
-        BR = photoresistor_read(4);
+        TL = (int16_t)photoresistor_read(12) / 100;
+        TR = (int16_t)photoresistor_read(10) / 100;
+        BL = (int16_t)photoresistor_read(8) / 100;
+        BR = (int16_t)photoresistor_read(9) / 100;
 
-        errorX = ((int16_t)TL + BL - TR - BR) / 2;
-        errorY = ((int16_t)TL + TR - BL - BR) / 2;
+        int32_t raw_x = ((int32_t)TL + (int32_t)BL - (int32_t)TR - (int32_t)BR) / 2;
+        int32_t raw_y = ((int32_t)TL + (int32_t)TR - (int32_t)BL - (int32_t)BR) / 2;
+
+        errorX = (int16_t)raw_x;
+        errorY = (int16_t)raw_y;
         
         UART_PrintLDR_XY(TL, TR, errorX, BL, BR, errorY);
         
         horizontal_control(errorX);
+        __delay_ms(20);
+        
         vertical_control(errorY);
-        __delay_ms(500);
+        __delay_ms(20);
         
         display_solar_values(SOLAR_PANEL_ADC_CHANNEL);
         
-        __delay_ms(20);
+        __delay_ms(50);
         
     }
 }
