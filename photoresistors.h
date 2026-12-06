@@ -9,7 +9,8 @@
 // Pin Assignments:
 // TL = RB0, TR = RB1, BL = RB2, BR = RB3
 
-#define DEADZONE 200
+#define DEADZONE_X 0L
+#define DEADZONE_Y 0L
 
 void photoresistor_init(void);
 uint16_t photoresistor_read(uint8_t channel);
