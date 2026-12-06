@@ -10,7 +10,7 @@ throughout the day, maximizing energy generation.
 # Objectives
 - Design a solar tracking system using the PIC18F46K22 micro-controller
 - Measure light intensity using light sensors
-- Display real time sensor readings on an LCD screen
+- Display real time sensor readings on an LCD screen and in a serial terminal via UART
 - Implement motor control to automatically reorient the solar panel toward the strongest light source
 - Demonstrate improved light collection compared to a fixed position solar panel
 
