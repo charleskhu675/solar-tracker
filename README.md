@@ -19,6 +19,6 @@ using the PIC18F46K22 microncontroller, light sensors, an LCD display, and a mot
 rotation mechanism. The system will continuously monitor light intensity, display real time
 sensor readings, and determine the direction of the strongest light source. Based on the sensor
 inputs, the microcontroller will control a motor that repositions the solar panel to improve light
-capture. The project includes sensor interfacing, motor control, LCD communication, embedded software 
+capture. The project includes sensor interfacing, motor control, LCD communication, UART communication, analog-to-digital conversion, embedded software 
 development, and system integration. Testing will be conducted under controlled
 lighting conditions to evaluate the system’s tracking performance and responsiveness.
